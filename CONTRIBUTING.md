@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢你考虑为 `pudding-bgi-local-mcp` 做贡献。提交 Issue 或 PR 前请先阅读本指南与 [SECURITY.md](SECURITY.md)。
+感谢你考虑为 `pudding-bgi-local-mcp` 做贡献。提交 Issue 或 PR 前请先阅读本指南、[SECURITY.md](SECURITY.md) 与 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ## 环境准备
 
@@ -60,6 +60,8 @@ npm run test:e2e
   - `npm test` 通过（改动涉及真实 provider 时同时运行 `npm run test:e2e`）；
   - README / CHANGELOG 已按需更新；
   - 未提交 `config.json`、`data/`、日志、bridge token 或任何凭据。
+- 贡献者合规确认（需在 PR 中勾选）：
+- [ ] 本次提交不包含米哈游或其他第三方的非开源专有资源、游戏客户端文件或未授权代码；不包含绕过游戏反作弊机制、窃取账号凭据的功能；我理解本仓库以 GPL-3.0-only 授权（包含我提交的原创代码部分）。
 
 ## 安全问题
 

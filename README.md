@@ -7,6 +7,8 @@
 本地 BetterGI MCP（Model Context Protocol）服务器：内置 [pudding-bgi 0.1.6](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 注入桥后端（17 个工具），并补充 6 个 `child_session.*` 子会话工具，用于界面自动化创建 BetterGI 桌面分身子会话，以及在子会话内派发一条龙、脚本组和关闭进程。
 
 > **非官方声明**：本项目是社区改写项目，与米哈游 / HoYoverse、BetterGI 或 pudding-bgi 官方均无关联。本项目不包含游戏客户端资源，也不修改游戏进程内存；自动化功能的使用需遵守游戏用户协议及当地法律法规。
+>
+> **重要风险提示（使用前必读）**：本项目通过注入 BetterGI 与界面自动化驱动《原神》相关任务。自动化与模拟操作属于米哈游游戏用户协议限制或禁止的范围，**使用本项目可能导致游戏账号被警告、限制功能、封停、回收游戏内物品/货币或数据清零**。本项目关于“不修改游戏内存”的说明不代表其使用符合游戏用户协议，也不保证不会被游戏检测系统识别。工具以高权限在本地运行且默认 `allowWrite=true`（允许写操作），工具返回的路径与配置内容也可能进入你所使用的云端模型对话上下文。**使用与否及相应账号后果由使用者自行承担（法律强制规定不得免责的除外）。** 完整说明见 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ## 功能特性
 
@@ -254,3 +256,4 @@ npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附�
 
 - 本项目以 **GPL-3.0-only** 发布，全文见 [LICENSE](LICENSE)。
 - `backend/` 包含上游 pudding-bgi 0.1.6 的发布文件（含 `LICENSE`），其许可证同样为 GPL-3.0-only；上游仓库：<https://github.com/Pudding-Player/Pudding-BGI-Bridge>。对应源码提交与差异说明见 [UPSTREAM.md](UPSTREAM.md)。
+- 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)（账号处罚风险、高权限运行、数据流向与作者责任边界说明）。

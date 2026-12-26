@@ -2,6 +2,16 @@
 
 本项目变更记录遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循语义化版本。
 
+## [Unreleased]
+
+### Added
+
+- 新增 `DISCLAIMER.md`，在 README 顶部、SECURITY、CONTRIBUTING 与 PR 模板补充账号风险、支持边界与贡献者合规确认。
+
+### Changed
+
+- MCP `initialize` 的 `instructions` 与 6 个 `child_session.*` 工具的 `description` 补充账号风险与按需调用约束（工具名与 `inputSchema` 不变）。
+
 ## [0.2.1] - 2026-12-26
 
 ### Changed
