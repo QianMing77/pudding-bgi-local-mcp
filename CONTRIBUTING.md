@@ -33,7 +33,7 @@ npm run test:e2e
 - `lib/bgi.mjs`、`lib/child.mjs`：子会话与进程操作实现。
 - `lib/validate.mjs`：无 I/O 的纯校验函数。
 - `ps/`：`helper.ps1`（状态、计划任务派发、停止进程）与 `child-session.ps1`（UIA 自动化）。PowerShell 源码建议保持 ASCII 或 UTF-8 with BOM，避免 Windows PowerShell 5.1 解析问题。
-- `backend/`：上游 pudding-bgi 原样副本，**不要直接修改**；升级流程见 [UPSTREAM.md](UPSTREAM.md)。
+- `backend/`：上游 pudding-bgi 0.1.6 对应发布文件副本，**不要直接修改**；升级流程与源码对应关系见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 编码约定
 

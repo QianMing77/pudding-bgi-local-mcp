@@ -11,6 +11,7 @@
 - 完整开源文档：README、LICENSE（GPL-3.0-only）、CHANGELOG、CONTRIBUTING、SECURITY、CODE_OF_CONDUCT、UPSTREAM。
 - 仓库基础文件：`.gitignore`、`.editorconfig`、`.gitattributes`、GitHub Issue 模板、PR 模板、Windows CI 工作流。
 - 上游完整性校验：`upstream.lock.json` 与 `scripts/verify-upstream.mjs`（`npm run verify:upstream`）。
+- Release 附件准备：`scripts/prepare-release.mjs`（`npm run release:prepare`）在标签匹配、工作区干净、上游副本一致时生成仓库源码包、上游 `0.1.6` 对应源码包（固定提交 `80ec2dc…` 并校验 SHA256）、Release 说明与 `SHA256SUMS` 到 `dist/release-v<版本>/`；`UPSTREAM.md` 记录对应源码提交与归档哈希。
 - 分层测试：`test/unit/*` 纯函数与配置单测、`test/gateway.test.mjs` 假后端网关测试、`test/e2e.test.mjs` 真实 provider 冒烟测试（`npm run test:e2e`）。
 - 网关写操作串行锁、SIGINT/SIGTERM 与 `shutdown` 优雅退出。
 - 配置项 `allowWrite=false` 的只读白名单强制；`disabledMethods` 按工具名生效。

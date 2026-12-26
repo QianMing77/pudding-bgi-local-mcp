@@ -20,12 +20,27 @@
 4. 如升级了上游 pudding-bgi 副本，确认已执行 `npm run verify:upstream -- --write`、更新 `UPSTREAM.md`，并复核 README 工具表与 `lib/protocol.mjs` 只读白名单。
 5. 确认未提交 `config.json`、`data/`、`*.log`、bridge token 或本机绝对路径。
 
-## 打标签与创建 GitHub Release
+## 打标签与准备 Release 附件
 
 ```powershell
 git add package.json CHANGELOG.md
 git commit -m "chore(release): vX.Y.Z"
 git tag -a vX.Y.Z -m "vX.Y.Z"
+npm run release:prepare
+```
+
+`release:prepare` 会检查：工作区干净、标签 `vX.Y.Z` 指向当前 `HEAD`、`backend/` 与 `upstream.lock.json` 一致、`backend/version.json` 版本与脚本锁定的上游版本一致；然后输出到 `dist/release-vX.Y.Z/`（已被 `.gitignore` 忽略，不进入提交）：
+
+| 文件 | 用途 |
+|---|---|
+| `pudding-bgi-local-mcp-X.Y.Z.zip` | 由 `git archive` 从标签生成的仓库源码包（含 `backend/`） |
+| `pudding-bgi-0.1.6-source.zip` | 上游 `0.1.6` 对应源码归档，固定提交 `80ec2dc55f73d5c22ee7fde42cf9eef575075b79`，SHA256 由脚本校验 |
+| `release-notes-vX.Y.Z.md` | 从 `CHANGELOG.md` 当前版本条目提取的 Release 说明 |
+| `SHA256SUMS` | 上述附件的 SHA256 校验清单 |
+
+## 推送与创建 GitHub Release
+
+```powershell
 git push origin main
 git push origin vX.Y.Z
 ```
@@ -33,11 +48,11 @@ git push origin vX.Y.Z
 随后在 GitHub 仓库的 Releases 页面基于 `vX.Y.Z` 标签创建 Release：
 
 - 标题：`vX.Y.Z`；
-- 说明：直接对应 `CHANGELOG.md` 中该版本的条目；
-- 附件：可选上传源码 zip 与 `SHA256SUMS`（GitHub 自动提供 tag 的源码压缩包）；
+- 说明：粘贴 `dist/release-vX.Y.Z/release-notes-vX.Y.Z.md` 的内容（即 `CHANGELOG.md` 对应版本条目）；
+- 附件：上传 `dist/release-vX.Y.Z/` 下的两个 zip 与 `SHA256SUMS`（`release-notes` 可不上传，用于填写说明）；
 - 勾选 "Set as the latest release"（若为最新稳定版）。
 
-不使用 Release 也可以仅靠 tag 与仓库源码使用，但 Release 提供固定的版本说明、附件与可引用的版本页，建议每次发版都创建。
+GitHub 会额外自动生成仓库自身的 `Source code (zip/tar.gz)`。我们仍上传自建的仓库 zip 与 `SHA256SUMS`，便于固定校验值；附上游 `0.1.6` 源码归档是为了让 GPL 对应源码与二进制在同一个 Release 内直接可取，减少对外部链接可用性的依赖。
 
 ## 发布后
 

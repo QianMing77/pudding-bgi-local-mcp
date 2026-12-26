@@ -14,7 +14,7 @@
 - **子会话自动化**：`child_session.*` 提供状态查询、桌面分身界面自动化创建、在子会话内通过临时计划任务启动一条龙 / 脚本组、关闭子会话内进程。
 - **零运行时依赖**：仅使用 Node.js 标准库和 Windows PowerShell 5.1。
 - **可配置的权限闸门**：`allowWrite=false` 时按只读白名单放行；`disabledMethods` 可按工具名禁用；写操作在网关内串行执行。
-- **可验证的上游副本**：`backend/` 为上游原样副本，`upstream.lock.json` + `npm run verify:upstream` 校验全部 49 个文件。
+- **可验证的上游副本**：`backend/` 为上游 0.1.6 对应发布文件副本（本项目未改动；与上游源码提交的细微元数据差异见 [UPSTREAM.md](UPSTREAM.md)），`upstream.lock.json` + `npm run verify:upstream` 校验全部 49 个文件。
 
 ## 架构
 
@@ -212,7 +212,7 @@ lib/
   validate.mjs          # 纯校验函数
   util.mjs              # 仓库根路径与 package 读取
 ps/                     # helper.ps1、child-session.ps1（Windows PowerShell 5.1）
-backend/                # pudding-bgi 0.1.6 上游原样副本（GPL-3.0-only）
+backend/                # pudding-bgi 0.1.6 对应发布文件副本（GPL-3.0-only）
 scripts/verify-upstream.mjs
 test/
   unit/                 # 纯函数与配置单测
@@ -228,13 +228,14 @@ npm test                  # 单元 + 网关测试（不依赖真实 BetterGI）
 npm run test:e2e          # 真实 provider 端到端测试（需要 Windows）
 npm run test:all          # 全部测试
 npm run verify:upstream   # 校验 backend/ 上游副本完整性
+npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附件（输出到 dist/）
 ```
 
 测试说明：`npm test` 使用 `test/fixtures/fake-backend.mjs` 模拟 provider，不启动真实 BetterGI；`npm run test:e2e` 会启动内置的 `pudding-bgi-provider.exe`，但使用临时 `BGI_HOME` 假目录，不会读写你真实 BetterGI 的配置。
 
 ## 上游版本与升级
 
-`backend/` 是 [Pudding-Player/Pudding-BGI-Bridge](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 版本 `0.1.6` 的原样副本（GPL-3.0-only）。当前版本号、来源地址、文件哈希记录在 [UPSTREAM.md](UPSTREAM.md) 与 `upstream.lock.json`。
+`backend/` 是对应 [Pudding-Player/Pudding-BGI-Bridge](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 版本 `0.1.6` 的发布文件副本（GPL-3.0-only，本项目未改动；与上游源码提交的细微元数据差异见 UPSTREAM.md）。当前版本号、对应源码提交 `80ec2dc…`、来源地址、文件哈希记录在 [UPSTREAM.md](UPSTREAM.md) 与 `upstream.lock.json`；`npm run release:prepare` 会在 Release 附件中附带该提交的对应源码包。
 
 升级步骤：
 
@@ -253,5 +254,5 @@ npm run verify:upstream   # 校验 backend/ 上游副本完整性
 ## 许可证与署名
 
 - 本项目以 **GPL-3.0-only** 发布，全文见 [LICENSE](LICENSE)。
-- `backend/` 包含上游 pudding-bgi 0.1.6 的原样文件（含 `LICENSE`），其许可证同样为 GPL-3.0-only；上游仓库：<https://github.com/Pudding-Player/Pudding-BGI-Bridge>。
+- `backend/` 包含上游 pudding-bgi 0.1.6 的发布文件（含 `LICENSE`），其许可证同样为 GPL-3.0-only；上游仓库：<https://github.com/Pudding-Player/Pudding-BGI-Bridge>。对应源码提交与差异说明见 [UPSTREAM.md](UPSTREAM.md)。
 - 本项目与 BetterGI、miHoYo / HoYoverse、pudding-bgi 官方无关联；不包含任何游戏客户端文件或游戏内存修改代码。请自行确认使用自动化工具符合游戏用户协议及当地法律法规。

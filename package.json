@@ -19,7 +19,8 @@
     "test": "node --test test/unit/validate.test.mjs test/unit/settings.test.mjs test/unit/powershell.test.mjs test/unit/protocol.test.mjs test/gateway.test.mjs",
     "test:e2e": "node --test test/e2e.test.mjs",
     "test:all": "npm test && npm run test:e2e",
-    "verify:upstream": "node scripts/verify-upstream.mjs"
+    "verify:upstream": "node scripts/verify-upstream.mjs",
+    "release:prepare": "node scripts/prepare-release.mjs"
   },
   "keywords": [
     "bettergi",
