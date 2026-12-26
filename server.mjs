@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// Local BetterGI MCP gateway (pudding-bgi 0.1.6 injection backend + child-session automation).
-// Transport: MCP stdio (newline-delimited JSON-RPC 2.0). Logs go to stderr only.
 import readline from 'node:readline';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,7 +62,6 @@ function getBackend() {
   return backend;
 }
 
-// Serialize write operations so UI automation and provider mutations never overlap.
 let mutationChain = Promise.resolve();
 function withWriteLock(task) {
   const run = mutationChain.then(task, task);

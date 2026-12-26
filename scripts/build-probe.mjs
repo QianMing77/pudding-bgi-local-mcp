@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Builds the optional native ChildProbe used for fast read-only status/preflight queries.
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { ROOT } from '../lib/util.mjs';

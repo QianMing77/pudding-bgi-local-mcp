@@ -1,7 +1,4 @@
 #!/usr/bin/env node
-// Prepare local GitHub Release assets for the current package version.
-// Outputs to dist/release-v<version>/ (git-ignored): repo archive, pinned upstream
-// corresponding source archive, release notes, and SHA256SUMS.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';

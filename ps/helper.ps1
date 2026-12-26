@@ -3,7 +3,6 @@ param(
     [string]$PayloadFile = ''
 )
 
-# BGI MCP helper: read-only probes plus official process launch helpers.
 # ASCII-only source so Windows PowerShell 5.1 parses it regardless of BOM.
 
 $ErrorActionPreference = 'Stop'

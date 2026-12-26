@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Minimal pudding-bgi-provider stand-in for gateway tests (stdio JSON-RPC 2.0).
 import readline from 'node:readline';
 
 const TOOL_NAMES = [

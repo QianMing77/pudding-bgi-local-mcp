@@ -6,17 +6,17 @@
 
 本地 BetterGI MCP（Model Context Protocol）服务器：内置 [pudding-bgi 0.1.6](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 注入桥后端（17 个工具），并补充 7 个 `child_session.*` 子会话工具，用于界面自动化创建 BetterGI 桌面分身子会话、环境预检，以及在子会话内派发一条龙、脚本组和关闭进程。
 
-> **非官方声明**：本项目是社区改写项目，与米哈游 / HoYoverse、BetterGI 或 pudding-bgi 官方均无关联。本项目不包含游戏客户端资源，也不修改游戏进程内存；自动化功能的使用需遵守游戏用户协议及当地法律法规。
+> 非官方声明：这是个社区改写项目，和米哈游 / HoYoverse、BetterGI 或 pudding-bgi 官方都没有关系。仓库里没有游戏客户端资源，也不改游戏进程内存；自动化功能怎么用，请遵守游戏用户协议和当地法律法规。
 >
-> **重要风险提示（使用前必读）**：本项目通过注入 BetterGI 与界面自动化驱动《原神》相关任务。自动化与模拟操作属于米哈游游戏用户协议限制或禁止的范围，**使用本项目可能导致游戏账号被警告、限制功能、封停、回收游戏内物品/货币或数据清零**。本项目关于“不修改游戏内存”的说明不代表其使用符合游戏用户协议，也不保证不会被游戏检测系统识别。工具以高权限在本地运行且默认 `allowWrite=true`（允许写操作），工具返回的路径与配置内容也可能进入你所使用的云端模型对话上下文。**使用与否及相应账号后果由使用者自行承担（法律强制规定不得免责的除外）。** 完整说明见 [DISCLAIMER.md](DISCLAIMER.md)。
+> **重要风险提示（使用前必读）**：这个仓库通过注入 BetterGI 和界面自动化来驱动《原神》相关任务。自动化与模拟操作属于米哈游游戏用户协议限制或禁止的范围，**用这个仓库可能导致游戏账号被警告、限制功能、封停、回收游戏内物品/货币或数据清零**。这里说的“不修改游戏内存”不代表用它就符合游戏用户协议，也不保证不会被游戏检测系统识别。工具以高权限在本地运行，默认 `allowWrite=true`（允许写操作），工具返回的路径和配置内容也可能进入你用的云端模型对话上下文。用不用、后果如何，都由你自己承担（法律强制规定不得免责的除外）。完整说明见 [DISCLAIMER.md](DISCLAIMER.md)。
 
 ## 功能特性
 
 - 透传 pudding-bgi 0.1.6 的 17 个工具，覆盖 `connection.*`、`api.search / describe / read / invoke`、`run_script_groups`、`close_game / close_tool`、`recovery.*` 等。
 - `child_session.*` 提供子会话状态查询、环境预检、桌面分身界面自动化创建，以及在子会话内通过临时计划任务启动一条龙 / 脚本组、关闭子会话进程。
-- 运行只依赖 Node.js 标准库和系统自带的 Windows PowerShell 5.1，不需要安装 npm 依赖。可选执行 `npm run build:probe` 编译 `native/ChildProbe`（需 .NET 8 SDK）加速只读状态与预检查询；未构建或调用失败时自动回退 PowerShell。
+- 跑起来只用 Node.js 标准库和系统自带的 Windows PowerShell 5.1，不用装 npm 依赖。想快一点可以 `npm run build:probe` 编译 `native/ChildProbe`（要 .NET 8 SDK），只读状态和预检会走原生查询；没编译或者调用失败会自动退回 PowerShell。
 - `allowWrite=false` 时只放行只读白名单工具，`disabledMethods` 可按工具名禁用，非只读工具在网关内串行执行。
-- `backend/` 保留上游 0.1.6 对应发布文件副本，本项目未修改（与上游源码提交的元数据差异见 [UPSTREAM.md](UPSTREAM.md)）；`npm run verify:upstream` 可校验全部 49 个文件的哈希。
+- `backend/` 是上游 0.1.6 的发布文件副本，我没改过（和上游源码提交的元数据差异见 [UPSTREAM.md](UPSTREAM.md)）；`npm run verify:upstream` 可以校验全部 49 个文件的哈希。
 
 ## 架构
 
@@ -39,9 +39,9 @@ server.mjs（网关）
 ## 环境要求
 
 - Windows 10 / 11 x64
-- Node.js **22 或更高版本**
+- Node.js 22 或更高版本
 - Windows PowerShell 5.1（系统自带，路径 `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`）
-- BetterGI（当前适配并测试 **BetterGI 0.68**；安装目录需包含 `BetterGI.exe`）
+- BetterGI（当前适配并测试 BetterGI 0.68；安装目录需包含 `BetterGI.exe`）
 - 管理员权限（注入连接与界面自动化要求 MCP 宿主进程与 BetterGI 权限一致，推荐均以管理员运行）
 
 ## 安装
@@ -51,7 +51,7 @@ git clone https://github.com/QianMing77/pudding-bgi-local-mcp.git
 cd pudding-bgi-local-mcp
 ```
 
-本项目没有运行时 npm 依赖，无需执行 `npm install`。可选执行自检：
+没有运行时 npm 依赖，不用 `npm install`。想自检可以跑：
 
 ```powershell
 npm run verify:upstream   # 校验 backend/ 与 upstream.lock.json 一致
@@ -67,7 +67,7 @@ npm run test:e2e          # 真实 provider 冒烟（启动内置 provider，需
 Copy-Item config.example.json config.json
 ```
 
-也可以跳过 `config.json`，只通过环境变量提供 `BGI_HOME`。`config.json` 已被 `.gitignore` 忽略，请勿提交。
+也可以不建 `config.json`，只用环境变量 `BGI_HOME`。`config.json` 已经在 `.gitignore` 里，别提交。
 
 ### 2. 配置字段
 
@@ -120,11 +120,11 @@ Copy-Item config.example.json config.json
 }
 ```
 
-将上述片段放入客户端对应的 MCP 配置位置（DSH、WorkBuddy、Claude Desktop、Cursor 等使用 `mcpServers` JSON 或等价 stdio 配置的客户端均可）。注意：
+把这段放到客户端对应的 MCP 配置位置就行（DSH、WorkBuddy、Claude Desktop、Cursor 这类用 `mcpServers` JSON 或等价 stdio 配置的客户端都可以）。几个注意点：
 
-- 服务器通过 stdio 通信，日志只写入 stderr；请由 MCP 客户端拉起，不要直接在终端运行后手动输入 JSON。
-- 首次使用建议先调用 `connection.connect { "startIfNotRunning": true }` 拉起或复用根 BetterGI 并注入桥。
-- `child_session.ensure` 需要主 Windows 桌面已登录解锁；若弹出 Windows 安全凭据框，需在该界面输入账户密码（不是 PIN），或提前在 BetterGI 桌面分身「更多 → 保存登录密码」保存。本服务不会收集或代为输入密码。
+- 服务器走 stdio，日志只写 stderr；让 MCP 客户端拉起就行，别直接在终端里跑然后手敲 JSON。
+- 第一次用建议先调 `connection.connect { "startIfNotRunning": true }`，把根 BetterGI 拉起来或者复用已有的，再注入桥。
+- `child_session.ensure` 要求主 Windows 桌面已经登录解锁；如果弹出 Windows 安全凭据框，得在那个界面输入账户密码（不是 PIN），或者提前在 BetterGI 桌面分身「更多 → 保存登录密码」里存好。这个服务不会收集或替你输入密码。
 
 ## 工具清单（24 个）
 
@@ -168,11 +168,11 @@ Copy-Item config.example.json config.json
 
 ## 权限与安全模型
 
-本项目是**高权限本地工具**，请在信任的环境中使用：
+这个仓库提供的是高权限本地工具，请在信任的环境里用：
 
 - 注入桥由 pudding-bgi 提供，会把桥注入 BetterGI 进程；`api.invoke` 可调用 BGI 内部 API 并修改配置/状态。权限边界基本等同于当前用户对 BetterGI 的控制能力。
-- 桥在回环地址 `127.0.0.1:26101` 监听（默认），token 由桥首次连接时生成并写回 `data/pudding/bridge.config.json`。`data/` 已在 `.gitignore` 中，请勿提交或分享；若 token 泄露，停止 BetterGI 后删除该文件并重新生成。
-- 生成的 `bridge.config.json` 中 `requireConfirmation` 为 `false`，即注入操作的确认责任由外层 MCP 客户端/宿主承担。若宿主没有逐次确认能力，建议在配置中设置 `"allowWrite": false`，只保留只读查询。
+- 桥在回环地址 `127.0.0.1:26101` 监听（默认），token 由桥首次连接时生成并写回 `data/pudding/bridge.config.json`。`data/` 已经在 `.gitignore` 里，别提交也别分享；万一 token 泄露，停掉 BetterGI 后删掉这个文件，下次连接会重新生成。
+- 生成的 `bridge.config.json` 里 `requireConfirmation` 是 `false`，注入操作的确认责任在外层 MCP 客户端/宿主。宿主没有逐次确认能力的话，建议在配置里设 `"allowWrite": false`，只留只读查询。
 - `allowWrite=false` 的只读白名单为：`groups.list`、`connection.status`、`api.search`、`api.describe`、`api.read`、`job.get`、`recovery.list`、`recovery.status`、`recovery.preview`、`child_session.status`、`child_session.preflight`。其他任何工具（包括未来上游新增、尚未白名单的工具）一律返回 `WRITE_DISABLED`。
 - 所有非只读工具在网关内通过串行队列执行，避免界面自动化与写操作互相重叠。
 - 涉及配置修改的操作，可先使用后端的 `recovery.*` 能力备份/恢复；网关不会自动创建快照。
@@ -198,7 +198,7 @@ Copy-Item config.example.json config.json
 | `child_session.ensure` 找不到桌面分身 / 启动按钮 | 确认 BetterGI 版本与界面名称匹配、主桌面已解锁；查看 stderr 中的具体 UIA 错误 |
 | 弹出 Windows 安全凭据框 | 在主桌面输入账户密码（不是 PIN），或在 BetterGI 中保存登录密码 |
 | 修改 `config.json` 后不生效 | 配置只在进程启动时加载，重启 MCP 客户端 / 服务器 |
-| 注入器被安全软件拦截 | 注入桥二进制来自上游 pudding-bgi，可能被杀软误报；请自行核对 `upstream.lock.json` 哈希后再决定是否加白名单 |
+| 注入器被安全软件拦截 | 注入桥二进制来自上游 pudding-bgi，可能被杀软误报；自己核对一下 `upstream.lock.json` 里的哈希，再决定要不要加白名单 |
 
 ## 开发与测试
 
@@ -242,11 +242,11 @@ npm run build:probe       # 可选：编译 native/ChildProbe（需 .NET 8 SDK�
 npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附件（输出到 dist/）
 ```
 
-测试说明：`npm test` 使用 `test/fixtures/fake-backend.mjs` 模拟 provider，不启动真实 BetterGI；`npm run test:e2e` 会启动内置的 `pudding-bgi-provider.exe`，但使用临时 `BGI_HOME` 假目录，不会读写你真实 BetterGI 的配置。
+测试这块：`npm test` 用 `test/fixtures/fake-backend.mjs` 模拟 provider，不启动真实 BetterGI；`npm run test:e2e` 会启动内置的 `pudding-bgi-provider.exe`，但用的是临时 `BGI_HOME` 假目录，不会碰你真实的 BetterGI 配置。
 
 ## 上游版本与升级
 
-`backend/` 是对应 [Pudding-Player/Pudding-BGI-Bridge](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 版本 `0.1.6` 的发布文件副本（GPL-3.0-only，本项目未改动；与上游源码提交的细微元数据差异见 UPSTREAM.md）。当前版本号、对应源码提交 `80ec2dc…`、来源地址、文件哈希记录在 [UPSTREAM.md](UPSTREAM.md) 与 `upstream.lock.json`；`npm run release:prepare` 会在 Release 附件中附带该提交的对应源码包。
+`backend/` 是对应 [Pudding-Player/Pudding-BGI-Bridge](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 版本 `0.1.6` 的发布文件副本（GPL-3.0-only，我没动过；和上游源码提交的细微元数据差异见 UPSTREAM.md）。当前版本号、对应源码提交 `80ec2dc…`、来源地址和文件哈希都记在 [UPSTREAM.md](UPSTREAM.md) 与 `upstream.lock.json` 里；`npm run release:prepare` 会在 Release 附件里带上该提交的对应源码包。
 
 升级步骤：
 
@@ -257,12 +257,12 @@ npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附�
 
 ## 贡献与安全
 
-- 参与开发请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 安全漏洞请按 [SECURITY.md](SECURITY.md) 私密上报，不要公开提交 Issue。
-- 变更记录见 [CHANGELOG.md](CHANGELOG.md)，发布流程见 [RELEASING.md](RELEASING.md)。
+- 想参与开发先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 安全漏洞按 [SECURITY.md](SECURITY.md) 私密上报，别公开提 Issue。
+- 变更记录在 [CHANGELOG.md](CHANGELOG.md)，发布流程在 [RELEASING.md](RELEASING.md)。
 
 ## 许可证与署名
 
-- 本项目以 **GPL-3.0-only** 发布，全文见 [LICENSE](LICENSE)。
-- `backend/` 包含上游 pudding-bgi 0.1.6 的发布文件（含 `LICENSE`），其许可证同样为 GPL-3.0-only；上游仓库：<https://github.com/Pudding-Player/Pudding-BGI-Bridge>。对应源码提交与差异说明见 [UPSTREAM.md](UPSTREAM.md)。
-- 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)（账号处罚风险、高权限运行、数据流向与作者责任边界说明）。
+- 这个仓库以 GPL-3.0-only 发布，全文见 [LICENSE](LICENSE)。
+- `backend/` 包含上游 pudding-bgi 0.1.6 的发布文件（含 `LICENSE`），许可证同样是 GPL-3.0-only；对应源码提交和差异说明见 [UPSTREAM.md](UPSTREAM.md)。
+- 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)。

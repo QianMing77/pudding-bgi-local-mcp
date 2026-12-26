@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Verify vendored pudding-bgi backend files against upstream.lock.json.
 // Usage:
 //   node scripts/verify-upstream.mjs          # verify
 //   node scripts/verify-upstream.mjs --write  # regenerate lock after an upstream upgrade
