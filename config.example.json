@@ -1,0 +1,11 @@
+{
+  "bgiHome": "",
+  "dataDir": "data",
+  "bridgeListen": "127.0.0.1:26101",
+  "timeoutMs": 30000,
+  "helperTimeoutMs": 60000,
+  "backendTimeoutMs": 3600000,
+  "allowWrite": true,
+  "disabledMethods": [],
+  "serverName": "pudding-bgi-local"
+}

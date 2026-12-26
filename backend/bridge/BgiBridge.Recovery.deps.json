@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "BgiBridge.Recovery/1.0.0": {
+        "dependencies": {
+          "BgiBridge": "1.0.0"
+        },
+        "runtime": {
+          "BgiBridge.Recovery.dll": {}
+        }
+      },
+      "BgiBridge/1.0.0": {
+        "runtime": {
+          "BgiBridge.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "BgiBridge.Recovery/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "BgiBridge/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

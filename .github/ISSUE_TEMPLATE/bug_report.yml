@@ -1,0 +1,77 @@
+name: Bug 报告
+description: 报告可复现的问题或异常行为
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索是否已有类似 Issue，并**移除日志中的 bridge token、账户密码、个人路径等敏感信息**。
+        安全漏洞请勿公开提交，请按 SECURITY.md 私密上报。
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 发生了什么？你期望发生什么？
+      placeholder: 调用 connection.connect 时返回...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 尽量给出最小复现步骤与调用参数（不要包含真实 token/密码）。
+      placeholder: |
+        1. 启动 MCP 客户端...
+        2. 调用 child_session.status...
+        3. 观察到...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 本项目版本
+      description: package.json 中的版本号，或 initialize 返回的 serverInfo.version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node.js 版本
+      placeholder: "v22.22.2"
+    validations:
+      required: true
+  - type: input
+    id: bgi
+    attributes:
+      label: BetterGI 版本
+      description: BetterGI 界面或 exe 版本，例如 0.68.0
+      placeholder: "0.68.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: admin
+    attributes:
+      label: MCP 宿主进程是否以管理员身份运行
+      options:
+        - "是"
+        - "否"
+        - "不确定"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或 stderr 输出
+      description: 已脱敏的 MCP 服务器 stderr / 客户端日志片段
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他上下文
+      description: 客户端类型、BetterGI 界面状态、是否弹出 Windows 凭据框等
+    validations:
+      required: false

@@ -1,0 +1,34 @@
+# Changelog
+
+本项目变更记录遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循语义化版本。
+
+## [0.2.0] - 2026-12-26
+
+首次开源发布（基于内部 0.2.0 预览整理）。
+
+### Added
+
+- 完整开源文档：README、LICENSE（GPL-3.0-only）、CHANGELOG、CONTRIBUTING、SECURITY、CODE_OF_CONDUCT、UPSTREAM。
+- 仓库基础文件：`.gitignore`、`.editorconfig`、`.gitattributes`、GitHub Issue 模板、PR 模板、Windows CI 工作流。
+- 上游完整性校验：`upstream.lock.json` 与 `scripts/verify-upstream.mjs`（`npm run verify:upstream`）。
+- 分层测试：`test/unit/*` 纯函数与配置单测、`test/gateway.test.mjs` 假后端网关测试、`test/e2e.test.mjs` 真实 provider 冒烟测试（`npm run test:e2e`）。
+- 网关写操作串行锁、SIGINT/SIGTERM 与 `shutdown` 优雅退出。
+- 配置项 `allowWrite=false` 的只读白名单强制；`disabledMethods` 按工具名生效。
+
+### Changed
+
+- 许可证统一为 **GPL-3.0-only**（根目录新增 GPL-3.0 全文；根 `package.json` 的 `license` 从 `MIT` 更正为 `GPL-3.0-only`，与 `backend/` 上游 GPL-3.0-only 副本保持一致）。
+- 网关拆分为 `lib/protocol.mjs`、`lib/extra-tools.mjs` 与精简后的 `server.mjs`；`lib/bgi.mjs` 只保留子会话所需的官方命令行启动/停止/状态逻辑。
+- 统一 PowerShell 调用层到 `lib/powershell.mjs`：合并原先两套 spawn/超时/解析实现，修复 `child-session.ps1` 返回 `{ok:false}` 且 exit 1 时被当作成功的问题。
+- `lib/backend.mjs` 健壮性改进：启动失败清理子进程与 pending 请求、解析出 `bgiHome` 后再写 `bridge.config.json`、已有配置的 `bettergiPath` 为空时补齐、保留上游错误 `code`/`data`、处理 stdin 错误、`stop()` 等待退出。
+- 版本号单一来源：`server.mjs` 从 `package.json` 读取版本，移除重复的 `serverVersion` 配置项。
+- 配置默认值与 `config.example.json` 严格对齐；移除未使用配置项 `target`、`launchPollMs`、`logTailLines`（旧配置中出现时按未知字段告警并忽略）。
+- 统一工具名归一化与错误返回格式（`TOOL_NOT_FOUND`、`WRITE_DISABLED`、`METHOD_DISABLED`、`BACKEND_*`、`PS_*`）。
+- 平台与 Node 版本启动检查：非 Windows 或 Node < 22 时明确报错退出。
+
+### Removed
+
+- 已失效的本地模块：`lib/catalog.mjs`、`lib/recovery.mjs`、`lib/jobs.mjs`。
+- `child_session.start_one_dragon` / `child_session.start_groups` 返回值中的本地 `jobId`（该 ID 无法被 provider 的 `job.get`/`job.cancel` 识别，属于误导字段）。
+- `child_session.start_one_dragon` schema 中未实现的 `timeoutSeconds` 参数。
+- 根 `package.json` 之前的 `MIT` 声明。

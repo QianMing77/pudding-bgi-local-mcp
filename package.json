@@ -1,0 +1,41 @@
+{
+  "name": "pudding-bgi-local-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "本地 BetterGI MCP 服务器：内置 pudding-bgi 0.1.6 注入桥后端（17 个工具、127.0.0.1:26101 控制端口），并提供 6 个 child_session.* 子会话自动化工具。",
+  "main": "server.mjs",
+  "bin": {
+    "pudding-bgi-mcp": "server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32"
+  ],
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/unit/validate.test.mjs test/unit/settings.test.mjs test/unit/powershell.test.mjs test/unit/protocol.test.mjs test/gateway.test.mjs",
+    "test:e2e": "node --test test/e2e.test.mjs",
+    "test:all": "npm test && npm run test:e2e",
+    "verify:upstream": "node scripts/verify-upstream.mjs"
+  },
+  "keywords": [
+    "bettergi",
+    "mcp",
+    "model-context-protocol",
+    "genshin-impact",
+    "automation",
+    "windows"
+  ],
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/QianMing77/pudding-bgi-local-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/QianMing77/pudding-bgi-local-mcp/issues"
+  },
+  "homepage": "https://github.com/QianMing77/pudding-bgi-local-mcp#readme"
+}

@@ -1,0 +1,14 @@
+# 会话限制与提供程序同时启停。
+- insert:
+    - id: pudding-bgi
+      name: pudding-bgi
+    - id: pudding-bgi-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: pudding-bgi
+        includeDefaultRoots: false
+        watch: false
+        customSkillDirs: !!js >-
+          ((r, path) => r('pudding-bgi/.pudding-plugin/manifest.json').skills.map(dir =>
+          path.resolve(path.dirname(r.resolve('pudding-bgi/package.json')), dir)))
+          (process.getBuiltinModule('node:module').createRequire(baseUrl), process.getBuiltinModule('node:path'))

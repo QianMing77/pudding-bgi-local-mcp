@@ -1,0 +1,44 @@
+{
+  "name": "pudding-bgi",
+  "version": "0.1.6",
+  "description": "让 AI 使用你的 BGI 内的全部功能",
+  "icon": "./.pudding-plugin/icon.png",
+  "main": "./dsh.mjs",
+  "exports": {
+    ".": "./dsh.mjs",
+    "./locale/*": "./resources/locale/*",
+    "./package.json": "./package.json",
+    "./.pudding-plugin/manifest.json": "./.pudding-plugin/manifest.json"
+  },
+  "license": "GPL-3.0-only",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    ".pudding-plugin/manifest.json",
+    ".pudding-plugin/icon.png",
+    "cordis.patch.yml",
+    "dsh.mjs",
+    "pudding-bgi-provider.exe",
+    "bridge/BgiBridge.*",
+    "bridge/bridge.config.example.json",
+    "skills",
+    "resources",
+    "version.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "platforms": [
+        "win32"
+      ],
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "repository": {
+    "url": "git+https://github.com/Pudding-Player/Pudding-BGI-Bridge.git",
+    "type": "git"
+  }
+}
