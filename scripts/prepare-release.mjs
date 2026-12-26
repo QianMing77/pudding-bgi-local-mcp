@@ -120,7 +120,7 @@ async function main() {
   const notes = extractReleaseNotes(pkg.version);
   fs.writeFileSync(path.join(outDir, notesName), notes, 'utf8');
 
-  const assetNames = [repoZipName, upstreamZipName, notesName];
+  const assetNames = [repoZipName, upstreamZipName];
   const lines = assetNames.map((name) => {
     const buffer = fs.readFileSync(path.join(outDir, name));
     return `${sha256(buffer)}  ${name}`;
@@ -129,7 +129,7 @@ async function main() {
 
   process.stdout.write(`\n[release] 已生成 ${outDir}\n`);
   for (const line of lines) process.stdout.write(`  ${line}\n`);
-  process.stdout.write('  请上传到 GitHub Release 的附件中（release-notes 可粘贴到 Release 说明）；SHA256SUMS 一并上传。\n');
+  process.stdout.write('  请上传两个 zip 与 SHA256SUMS 到 Release 附件；将 release-notes 文件内容粘贴到 Release 说明。\n');
 }
 
 main().catch((err) => {

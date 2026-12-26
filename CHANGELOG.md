@@ -2,6 +2,20 @@
 
 本项目变更记录遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号遵循语义化版本。
 
+## [0.2.1] - 2026-12-26
+
+### Changed
+
+- 子会话状态、界面自动化与命令行派发合并到 `lib/child.mjs`，清理网关不会调用的目标分支。
+- `clientInfo.version` 改由 `package.json` 提供；后端与 PowerShell 错误对象统一使用 `codedError` 构造。
+- `SHA256SUMS` 只列出随 Release 上传的两个 zip 附件，`release-notes` 照常生成供填写说明，下载后可直接运行 `sha256sum -c` 校验。
+- 同步修正文档中的目录结构、`test:e2e` 运行前提、版本号与发布步骤说明，统一将本项目称为服务或网关。
+
+### Removed
+
+- 移除仓库内零调用的导出函数（`sleep`、`resetSettingsCache`、`resetHomeCache`、`normalizeTarget`）与 PowerShell 中未调用的 P/Invoke 声明。
+- 移除模板化的 `CODE_OF_CONDUCT.md` 文件。
+
 ## [0.2.0] - 2026-12-26
 
 首次开源发布（基于内部 0.2.0 预览整理）。

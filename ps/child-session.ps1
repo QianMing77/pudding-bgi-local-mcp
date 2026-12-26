@@ -25,10 +25,6 @@ public static class BgiMcpChildNative {
 
     [DllImport("wtsapi32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool WTSIsChildSessionsEnabled(out bool enabled);
-
-    [DllImport("wtsapi32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
     public static extern bool WTSGetChildSessionId(out uint sessionId);
 
     [DllImport("user32.dll")]

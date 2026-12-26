@@ -13,7 +13,7 @@
 - 它通过上游 pudding-bgi 注入桥与 BetterGI 交互，可调用 BGI 内部 API、读取状态、修改配置、运行脚本组与关闭进程；其权限边界基本等同于当前用户对 BetterGI 的控制能力。
 - 注入桥默认监听回环地址 `127.0.0.1:26101`，首次连接时生成 token 并写回 `data/pudding/bridge.config.json`。该文件属于本机敏感数据，不应提交到版本库或分享给他人。
 - 生成的 `bridge.config.json` 中 `requireConfirmation` 为 `false`，审批由 MCP 宿主负责。缺少逐次确认能力时，建议使用 `"allowWrite": false` 或 `"disabledMethods"` 限制可达能力。
-- 本插件不收集、不读取、不代为输入 BetterGI 或游戏账户密码；Windows 凭据弹窗由系统与用户直接交互。
+- 本服务不收集、不读取、不代为输入 BetterGI 或游戏账户密码；Windows 凭据弹窗由系统与用户直接交互。
 - 服务器只通过 stdio 与 MCP 客户端通信，不开放额外的网络监听端口；唯一的本地监听来自上游注入桥。
 
 ## 漏洞上报
@@ -29,7 +29,7 @@
 - 受影响工具名与预期/实际行为；
 - 相关日志（**先移除 `bridge.config.json` token、路径中的个人用户名等敏感信息**）。
 
-收到报告后会在确认问题后修复并在 CHANGELOG 中致谢（如你愿意）。
+确认问题后会随版本修复并在 CHANGELOG 中记录；如需署名，请在报告中注明。
 
 ## 用户注意事项
 

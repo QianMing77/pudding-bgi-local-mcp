@@ -35,7 +35,7 @@ test('gateway handshake exposes provider + extra tools, single version source, r
   const fakeHome = makeFakeBgiHome(FAKE_HOME_PREFIX);
   t.after(() => removeDir(fakeHome));
   const srv = startServer(gatewayEnv(fakeHome));
-  t.after(() => { try { srv.child.kill(); } catch { /* ignore */ } });
+  t.after(() => { try { srv.child.kill(); } catch {} });
 
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   const init = await srv.waitForId(1);
@@ -68,7 +68,7 @@ test('gateway forwards provider calls and preserves provider error code/data', a
   const fakeHome = makeFakeBgiHome(FAKE_HOME_PREFIX);
   t.after(() => removeDir(fakeHome));
   const srv = startServer(gatewayEnv(fakeHome));
-  t.after(() => { try { srv.child.kill(); } catch { /* ignore */ } });
+  t.after(() => { try { srv.child.kill(); } catch {} });
 
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   await srv.waitForId(1);
@@ -99,7 +99,7 @@ test('allowWrite=false blocks write tools and unknown tools but allows read-only
   const fakeHome = makeFakeBgiHome(FAKE_HOME_PREFIX);
   t.after(() => removeDir(fakeHome));
   const srv = startServer(gatewayEnv(fakeHome, { BGI_MCP_ALLOW_WRITE: '0' }));
-  t.after(() => { try { srv.child.kill(); } catch { /* ignore */ } });
+  t.after(() => { try { srv.child.kill(); } catch {} });
 
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   await srv.waitForId(1);
@@ -134,7 +134,7 @@ test('disabledMethods blocks matching tool names from config file', async (t) =>
   const cfgPath = path.join(fakeHome, 'config.json');
   fs.writeFileSync(cfgPath, JSON.stringify({ disabledMethods: ['fake.echo'] }), 'utf8');
   const srv = startServer(gatewayEnv(fakeHome, { BGI_MCP_CONFIG: cfgPath }));
-  t.after(() => { try { srv.child.kill(); } catch { /* ignore */ } });
+  t.after(() => { try { srv.child.kill(); } catch {} });
 
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   await srv.waitForId(1);
@@ -151,7 +151,7 @@ test('gateway survives malformed JSON input and exits cleanly on stdin close', a
   const fakeHome = makeFakeBgiHome(FAKE_HOME_PREFIX);
   t.after(() => removeDir(fakeHome));
   const srv = startServer(gatewayEnv(fakeHome));
-  t.after(() => { try { srv.child.kill(); } catch { /* ignore */ } });
+  t.after(() => { try { srv.child.kill(); } catch {} });
 
   srv.child.stdin.write('{bad json\n');
   srv.rpc(1, 'ping', {});

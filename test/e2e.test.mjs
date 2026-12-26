@@ -23,7 +23,7 @@ test('e2e: vendored provider + gateway handshake, tools list and status calls', 
     BGI_HOME: fakeHome,
     BGI_MCP_DATA_DIR: path.join(fakeHome, 'data'),
   });
-  t.after(() => { try { srv.child.kill(); } catch { /* ignore */ } });
+  t.after(() => { try { srv.child.kill(); } catch {} });
 
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   const init = await srv.waitForId(1, 30000);

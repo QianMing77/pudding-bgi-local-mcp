@@ -5,7 +5,6 @@ import {
   assertConfigName,
   exactConfigNameMatches,
   normalizeGroups,
-  normalizeTarget,
   clampInt,
 } from '../../lib/validate.mjs';
 
@@ -44,14 +43,6 @@ test('normalizeGroups trims, deduplicates and validates', () => {
   assert.throws(() => normalizeGroups(['组A', '']), (err) => err.code === 'INVALID_GROUPS');
   assert.throws(() => normalizeGroups(['..']), (err) => err.code === 'INVALID_GROUPS');
   assert.throws(() => normalizeGroups(['a/b']), (err) => err.code === 'INVALID_GROUPS');
-});
-
-test('normalizeTarget accepts root/child case-insensitively', () => {
-  assert.equal(normalizeTarget('ROOT'), 'root');
-  assert.equal(normalizeTarget('Child'), 'child');
-  assert.equal(normalizeTarget(undefined), 'root');
-  assert.equal(normalizeTarget(undefined, 'child'), 'child');
-  assert.throws(() => normalizeTarget('other'), (err) => err.code === 'INVALID_TARGET');
 });
 
 test('clampInt clamps and falls back on non-finite input', () => {

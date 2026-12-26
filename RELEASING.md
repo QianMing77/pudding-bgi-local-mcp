@@ -4,8 +4,8 @@
 
 ## 版本号约定
 
-- 采用语义化版本（`MAJOR.MINOR.PATCH`），当前版本 `0.2.0`。
-- **版本号只写在 `package.json`**；`server.mjs` 的 `initialize` 响应从 `package.json` 读取，`config.example.json` 不再包含版本字段。
+- 采用语义化版本（`MAJOR.MINOR.PATCH`），当前版本 `0.2.1`。
+- 代码里的版本号从 `package.json` 读取；发版时修改 `version` 字段并同步更新 `CHANGELOG.md`。
 - 用户可见变更记录在 `CHANGELOG.md`（Keep a Changelog 格式）。
 
 ## 发布前检查
@@ -16,7 +16,7 @@
    npm run verify:upstream
    npm run test:all
    ```
-3. 按变更类型更新 `package.json` 的 `version` 与 `CHANGELOG.md`（把 `Unreleased` 改为本次版本号并补日期）。
+3. 按变更类型更新 `package.json` 的 `version`，并在 `CHANGELOG.md` 顶部新增本次版本小节（`## [X.Y.Z] - YYYY-MM-DD`），已发布版本的小节不要回改。
 4. 如升级了上游 pudding-bgi 副本，确认已执行 `npm run verify:upstream -- --write`、更新 `UPSTREAM.md`，并复核 README 工具表与 `lib/protocol.mjs` 只读白名单。
 5. 确认未提交 `config.json`、`data/`、`*.log`、bridge token 或本机绝对路径。
 
@@ -36,7 +36,7 @@ npm run release:prepare
 | `pudding-bgi-local-mcp-X.Y.Z.zip` | 由 `git archive` 从标签生成的仓库源码包（含 `backend/`） |
 | `pudding-bgi-0.1.6-source.zip` | 上游 `0.1.6` 对应源码归档，固定提交 `80ec2dc55f73d5c22ee7fde42cf9eef575075b79`，SHA256 由脚本校验 |
 | `release-notes-vX.Y.Z.md` | 从 `CHANGELOG.md` 当前版本条目提取的 Release 说明 |
-| `SHA256SUMS` | 上述附件的 SHA256 校验清单 |
+| `SHA256SUMS` | 两个 zip 附件的 SHA256 校验清单（不含 `release-notes`，下载附件后可直接用 `sha256sum -c` 校验） |
 
 ## 推送与创建 GitHub Release
 

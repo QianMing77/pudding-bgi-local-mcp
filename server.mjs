@@ -58,6 +58,7 @@ function getBackend() {
       log,
       backendScript: process.env.BGI_MCP_BACKEND_SCRIPT || '',
       resolveHome: () => resolveBgiHome(settings),
+      clientVersion: pkg.version,
     });
   }
   return backend;
@@ -181,7 +182,7 @@ async function shutdown(code = 0) {
   exiting = true;
   try {
     if (backend) await backend.stop();
-  } catch { /* ignore */ }
+  } catch {}
   process.exit(code);
 }
 

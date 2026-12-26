@@ -66,11 +66,11 @@ export function startServer(env = {}) {
   });
 
   const close = async (timeoutMs = 5000) => {
-    try { child.stdin.end(); } catch { /* ignore */ }
+    try { child.stdin.end(); } catch {}
     return waitForExit(timeoutMs);
   };
 
-  return { child, rpc, waitForId, waitForExit, close, getStderr: () => stderr, messages };
+  return { child, rpc, waitForId, close, getStderr: () => stderr };
 }
 
 export function makeFakeBgiHome(prefix = 'bgi-mcp-test-') {
@@ -86,5 +86,5 @@ export function makeFakeBgiHome(prefix = 'bgi-mcp-test-') {
 }
 
 export function removeDir(dir) {
-  try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* ignore */ }
+  try { fs.rmSync(dir, { recursive: true, force: true }); } catch {}
 }
