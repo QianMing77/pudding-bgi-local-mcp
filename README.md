@@ -247,7 +247,7 @@ npm run verify:upstream   # 校验 backend/ 上游副本完整性
 
 - 参与开发请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 安全漏洞请按 [SECURITY.md](SECURITY.md) 私密上报，不要公开提交 Issue。
-- 变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+- 变更记录见 [CHANGELOG.md](CHANGELOG.md)，发布流程见 [RELEASING.md](RELEASING.md)。
 - 行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
 
 ## 许可证与署名
