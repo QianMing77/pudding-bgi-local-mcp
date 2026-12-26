@@ -4,7 +4,7 @@
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![Node.js: >=22](https://img.shields.io/badge/node-%3E%3D22-green)
 
-本地 BetterGI MCP（Model Context Protocol）服务器：内置 [pudding-bgi 0.1.6](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 注入桥后端（17 个工具），并补充 6 个 `child_session.*` 子会话工具，用于界面自动化创建 BetterGI 桌面分身子会话，以及在子会话内派发一条龙、脚本组和关闭进程。
+本地 BetterGI MCP（Model Context Protocol）服务器：内置 [pudding-bgi 0.1.6](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 注入桥后端（17 个工具），并补充 7 个 `child_session.*` 子会话工具，用于界面自动化创建 BetterGI 桌面分身子会话、环境预检，以及在子会话内派发一条龙、脚本组和关闭进程。
 
 > **非官方声明**：本项目是社区改写项目，与米哈游 / HoYoverse、BetterGI 或 pudding-bgi 官方均无关联。本项目不包含游戏客户端资源，也不修改游戏进程内存；自动化功能的使用需遵守游戏用户协议及当地法律法规。
 >
@@ -13,8 +13,8 @@
 ## 功能特性
 
 - 透传 pudding-bgi 0.1.6 的 17 个工具，覆盖 `connection.*`、`api.search / describe / read / invoke`、`run_script_groups`、`close_game / close_tool`、`recovery.*` 等。
-- `child_session.*` 提供子会话状态查询、桌面分身界面自动化创建，以及在子会话内通过临时计划任务启动一条龙 / 脚本组、关闭子会话进程。
-- 运行只依赖 Node.js 标准库和系统自带的 Windows PowerShell 5.1，不需要安装 npm 依赖。
+- `child_session.*` 提供子会话状态查询、环境预检、桌面分身界面自动化创建，以及在子会话内通过临时计划任务启动一条龙 / 脚本组、关闭子会话进程。
+- 运行只依赖 Node.js 标准库和系统自带的 Windows PowerShell 5.1，不需要安装 npm 依赖。可选执行 `npm run build:probe` 编译 `native/ChildProbe`（需 .NET 8 SDK）加速只读状态与预检查询；未构建或调用失败时自动回退 PowerShell。
 - `allowWrite=false` 时只放行只读白名单工具，`disabledMethods` 可按工具名禁用，非只读工具在网关内串行执行。
 - `backend/` 保留上游 0.1.6 对应发布文件副本，本项目未修改（与上游源码提交的元数据差异见 [UPSTREAM.md](UPSTREAM.md)）；`npm run verify:upstream` 可校验全部 49 个文件的哈希。
 
@@ -30,9 +30,10 @@ server.mjs（网关）
   │         ├─ 注入桥 bridge/BgiBridge.Injector.exe + BgiBridge.dll → BetterGI 进程
   │         └─ 在 BetterGI 进程内监听 127.0.0.1:26101（data/pudding/bridge.config.json 可配置首次值）
   │              → BGI 内部 API、游戏状态读取、脚本组编辑等
-  └─ 本地 child_session.* 6 个工具
-       └─ ps/helper.ps1、ps/child-session.ps1（Windows PowerShell 5.1）
-            └─ 进程查看/停止、计划任务 RunEx 派发、界面自动化创建 Child Session
+  └─ 本地 child_session.* 7 个工具
+       ├─ native/ChildProbe/publish/ChildProbe.exe（可选，npm run build:probe 编译；用于只读状态与预检采集）
+       └─ ps/helper.ps1、ps/child-session.ps1、ps/preflight.ps1（Windows PowerShell 5.1）
+            └─ 进程查看/停止、预检采集与兜底、计划任务 RunEx 派发、界面自动化创建 Child Session
 ```
 
 ## 环境要求
@@ -125,7 +126,7 @@ Copy-Item config.example.json config.json
 - 首次使用建议先调用 `connection.connect { "startIfNotRunning": true }` 拉起或复用根 BetterGI 并注入桥。
 - `child_session.ensure` 需要主 Windows 桌面已登录解锁；若弹出 Windows 安全凭据框，需在该界面输入账户密码（不是 PIN），或提前在 BetterGI 桌面分身「更多 → 保存登录密码」保存。本服务不会收集或代为输入密码。
 
-## 工具清单（23 个）
+## 工具清单（24 个）
 
 ### 后端透传工具（pudding-bgi 0.1.6，17 个）
 
@@ -149,16 +150,19 @@ Copy-Item config.example.json config.json
 | `recovery.preview` | 只读 | 恢复预览 |
 | `recovery.restore` | 写入 | 执行恢复 |
 
-### 本地子会话工具（6 个）
+### 本地子会话工具（7 个）
 
 | 工具 | 权限 | 说明 |
 |---|---|---|
 | `child_session.status` | 只读 | WTS 开关、当前 Child Session ID、子会话内 BetterGI / 原神进程 |
+| `child_session.preflight` | 只读 | 预检提交内存余量、抢焦点弹窗、运行中的任务实例、游戏最小化与显卡设备移除日志；可选 `sessionId`、`minFreeCommitGB`（默认 6，0 关闭内存检查）；返回 `ok`、`issues`、`warnings`、`facts` |
 | `child_session.ensure` | 写入 | 界面自动化：启动/复用根 BGI → 「BetterGI 桌面分身 → 打开 → 启动」→ 轮询子会话 ID；`timeoutSeconds` 15–600，默认 150 |
-| `child_session.start_one_dragon` | 写入 | 子会话内通过临时计划任务运行 `BetterGI.exe --instance childSession --startOneDragon "<配置名>"` |
-| `child_session.start_groups` | 写入 | 子会话内通过临时计划任务运行 `BetterGI.exe --instance childSession --startGroups <组名...>` |
+| `child_session.start_one_dragon` | 写入 | 子会话内通过临时计划任务运行 `BetterGI.exe --instance childSession --startOneDragon "<配置名>"`；可选 `minFreeCommitGB`、`skipPreflight` |
+| `child_session.start_groups` | 写入 | 子会话内通过临时计划任务运行 `BetterGI.exe --instance childSession --startGroups <组名...>`；可选 `minFreeCommitGB`、`skipPreflight` |
 | `child_session.close_game` | 写入 | 仅结束子会话内的原神进程 |
 | `child_session.close_tool` | 写入 | 仅结束子会话内的 BetterGI 进程 |
+
+- `start_one_dragon` / `start_groups` 派发前默认执行预检，命中以下任一情况会拒绝派发并在 `error` 中返回首个问题对应的 `code`（`COMMIT_HEADROOM_LOW`、`CHILD_BLOCKING_DIALOG`、`CHILD_TASK_ALREADY_RUNNING`、`CHILD_GAME_MINIMIZED`、`GAME_DEVICE_REMOVED`），全部问题见 `error.data.issues`：可用提交内存低于 `minFreeCommitGB`、子会话存在 `OpenWith.exe` / `CredentialUIBroker.exe`、已有带 `--startOneDragon` / `--startGroups` 参数的实例运行（不带任务参数的常驻子 BGI 不计入）、原神窗口最小化、原神日志尾部仍有 `0x887a0005`。传 `skipPreflight: true` 可跳过预检；无 Child Session 仍优先报 `CHILD_SESSION_NOT_FOUND`，配置校验错误码顺序不变；预检探针自身异常时回退为原派发行为。
 
 工具名兼容 `mcp__bgi__` 前缀和 `bgi.` 前缀，网关会自动归一化。
 
@@ -169,7 +173,7 @@ Copy-Item config.example.json config.json
 - 注入桥由 pudding-bgi 提供，会把桥注入 BetterGI 进程；`api.invoke` 可调用 BGI 内部 API 并修改配置/状态。权限边界基本等同于当前用户对 BetterGI 的控制能力。
 - 桥在回环地址 `127.0.0.1:26101` 监听（默认），token 由桥首次连接时生成并写回 `data/pudding/bridge.config.json`。`data/` 已在 `.gitignore` 中，请勿提交或分享；若 token 泄露，停止 BetterGI 后删除该文件并重新生成。
 - 生成的 `bridge.config.json` 中 `requireConfirmation` 为 `false`，即注入操作的确认责任由外层 MCP 客户端/宿主承担。若宿主没有逐次确认能力，建议在配置中设置 `"allowWrite": false`，只保留只读查询。
-- `allowWrite=false` 的只读白名单为：`groups.list`、`connection.status`、`api.search`、`api.describe`、`api.read`、`job.get`、`recovery.list`、`recovery.status`、`recovery.preview`、`child_session.status`。其他任何工具（包括未来上游新增、尚未白名单的工具）一律返回 `WRITE_DISABLED`。
+- `allowWrite=false` 的只读白名单为：`groups.list`、`connection.status`、`api.search`、`api.describe`、`api.read`、`job.get`、`recovery.list`、`recovery.status`、`recovery.preview`、`child_session.status`、`child_session.preflight`。其他任何工具（包括未来上游新增、尚未白名单的工具）一律返回 `WRITE_DISABLED`。
 - 所有非只读工具在网关内通过串行队列执行，避免界面自动化与写操作互相重叠。
 - 涉及配置修改的操作，可先使用后端的 `recovery.*` 能力备份/恢复；网关不会自动创建快照。
 
@@ -209,12 +213,16 @@ lib/
   settings.mjs          # 配置默认值、校验与合并
   powershell.mjs        # 统一 PowerShell 调用与 JSON 解析
   child.mjs             # 子会话状态、界面自动化与进程派发
+  preflight.mjs         # 预检规则评估与阈值参数归一化（纯函数）
+  probe.mjs             # ChildProbe 调用与 PowerShell 兜底
   validate.mjs          # 纯校验函数
   util.mjs              # 仓库根路径与 package 读取
-ps/                     # helper.ps1、child-session.ps1（Windows PowerShell 5.1）
+ps/                     # helper.ps1、child-session.ps1、preflight.ps1（Windows PowerShell 5.1）
+native/ChildProbe/      # 可选原生只读查询程序源码（构建产物不入库）
 backend/                # pudding-bgi 0.1.6 发布文件副本（GPL-3.0-only，未修改）
 scripts/
   verify-upstream.mjs   # 校验 backend/ 与 upstream.lock.json 一致
+  build-probe.mjs       # 编译 native/ChildProbe 到 native/ChildProbe/publish/
   prepare-release.mjs   # 生成 Release 本地附件、说明与 SHA256SUMS
 test/
   unit/                 # 纯函数、配置与本地辅助脚本测试
@@ -230,6 +238,7 @@ npm test                  # 单元 + 网关测试（不依赖真实 BetterGI）
 npm run test:e2e          # 真实 provider 冒烟（需要 Windows）
 npm run test:all          # 全部测试
 npm run verify:upstream   # 校验 backend/ 上游副本完整性
+npm run build:probe       # 可选：编译 native/ChildProbe（需 .NET 8 SDK）
 npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附件（输出到 dist/）
 ```
 

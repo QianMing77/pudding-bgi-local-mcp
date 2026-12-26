@@ -18,6 +18,7 @@ test('normalizeName strips host/client prefixes', () => {
 test('isReadOnlyTool whitelists known read-only tools only', () => {
   assert.equal(isReadOnlyTool('api.read'), true);
   assert.equal(isReadOnlyTool('child_session.status'), true);
+  assert.equal(isReadOnlyTool('child_session.preflight'), true);
   assert.equal(isReadOnlyTool('api.invoke'), false);
   assert.equal(isReadOnlyTool('child_session.ensure'), false);
   assert.equal(isReadOnlyTool('some.future.tool'), false);
@@ -25,6 +26,7 @@ test('isReadOnlyTool whitelists known read-only tools only', () => {
 
 test('blockReason enforces disabledMethods and allowWrite whitelist', () => {
   assert.equal(blockReason('api.read', { allowWrite: false, disabledMethods: [] }), null);
+  assert.equal(blockReason('child_session.preflight', { allowWrite: false, disabledMethods: [] }), null);
   const writeBlocked = blockReason('api.invoke', { allowWrite: false, disabledMethods: [] });
   assert.equal(writeBlocked.code, 'WRITE_DISABLED');
   const unknownBlocked = blockReason('future.write', { allowWrite: false, disabledMethods: [] });

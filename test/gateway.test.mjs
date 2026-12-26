@@ -13,7 +13,7 @@ const PROVIDER_TOOLS = [
   'recovery.list', 'recovery.status', 'recovery.preview', 'recovery.restore',
 ];
 const EXTRA_TOOLS = [
-  'child_session.status', 'child_session.ensure', 'child_session.start_one_dragon',
+  'child_session.status', 'child_session.preflight', 'child_session.ensure', 'child_session.start_one_dragon',
   'child_session.start_groups', 'child_session.close_game', 'child_session.close_tool',
 ];
 
@@ -51,7 +51,7 @@ test('gateway handshake exposes provider + extra tools, single version source, r
   for (const name of PROVIDER_TOOLS) assert.ok(names.includes(name), `missing provider tool ${name}`);
   for (const name of EXTRA_TOOLS) assert.ok(names.includes(name), `missing extra tool ${name}`);
   assert.ok(names.includes('fake.echo'));
-  assert.equal(names.length, 17 + 6 + 2);
+  assert.equal(names.length, 17 + 7 + 2);
   assert.equal(names.length, new Set(names).size);
 
   const bridgeCfg = path.join(fakeHome, 'data', 'pudding', 'bridge.config.json');

@@ -7,10 +7,13 @@
 ### Added
 
 - 新增 `DISCLAIMER.md`，在 README 顶部、SECURITY、CONTRIBUTING 与 PR 模板补充账号风险、支持边界与贡献者合规确认。
+- 新增只读工具 `child_session.preflight`（纳入 `allowWrite=false` 白名单）与可选原生查询程序 `native/ChildProbe`（`npm run build:probe` 构建，构建产物已加入 `.gitignore`）。
 
 ### Changed
 
-- MCP `initialize` 的 `instructions` 与 6 个 `child_session.*` 工具的 `description` 补充账号风险与按需调用约束（工具名与 `inputSchema` 不变）。
+- MCP `initialize` 的 `instructions` 与 `child_session.*` 工具的 `description` 补充账号风险与按需调用约束（既有参数不变）。
+- `child_session.start_one_dragon` 与 `child_session.start_groups` 增加派发前预检及可选参数 `minFreeCommitGB`（默认 6）、`skipPreflight`；既有参数不变，预检探针异常时不阻塞派发，`CHILD_SESSION_NOT_FOUND` 等原有错误优先级不变。
+- `child_session.status` 优先使用已编译的 `ChildProbe` 查询进程与 WTS 状态，未构建或执行异常时回退原 PowerShell 实现，返回字段不变。
 
 ## [0.2.1] - 2026-12-26
 

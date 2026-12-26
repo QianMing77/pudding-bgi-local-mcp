@@ -11,7 +11,7 @@ const PROVIDER_TOOLS = [
   'recovery.list', 'recovery.status', 'recovery.preview', 'recovery.restore',
 ];
 const EXTRA_TOOLS = [
-  'child_session.status', 'child_session.ensure', 'child_session.start_one_dragon',
+  'child_session.status', 'child_session.preflight', 'child_session.ensure', 'child_session.start_one_dragon',
   'child_session.start_groups', 'child_session.close_game', 'child_session.close_tool',
 ];
 
