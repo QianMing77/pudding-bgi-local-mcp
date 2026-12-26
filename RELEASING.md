@@ -4,7 +4,7 @@
 
 ## 版本号约定
 
-- 采用语义化版本（`MAJOR.MINOR.PATCH`），当前版本 `0.2.1`。
+- 采用语义化版本（`MAJOR.MINOR.PATCH`），当前版本 `0.2.2`。
 - 代码里的版本号从 `package.json` 读取；发版时修改 `version` 字段并同步更新 `CHANGELOG.md`。
 - 用户可见变更记录在 `CHANGELOG.md`（Keep a Changelog 格式）。
 
