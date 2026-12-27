@@ -4,7 +4,7 @@
 
 ## 版本号约定
 
-- 采用语义化版本（`MAJOR.MINOR.PATCH`），当前版本 `0.2.2`。
+- 采用语义化版本（`MAJOR.MINOR.PATCH`），当前版本 `0.3.0`。
 - 代码里的版本号从 `package.json` 读取；发版时改 `version` 字段并同步更新 `CHANGELOG.md`。
 - 用户可见的变更记录在 `CHANGELOG.md`（Keep a Changelog 格式）。
 
@@ -34,7 +34,7 @@ npm run release:prepare
 | 文件 | 用途 |
 |---|---|
 | `pudding-bgi-local-mcp-X.Y.Z.zip` | 由 `git archive` 从标签生成的仓库源码包（含 `backend/`） |
-| `pudding-bgi-0.1.6-source.zip` | 上游 `0.1.6` 对应源码归档，固定提交 `80ec2dc55f73d5c22ee7fde42cf9eef575075b79`，SHA256 由脚本校验 |
+| `pudding-bgi-0.1.7-source.zip` | 上游 `0.1.7` 对应源码归档，固定提交 `c153c0b52534ba0efcf14c968b26404cd52576ee`，SHA256 由脚本校验 |
 | `release-notes-vX.Y.Z.md` | 从 `CHANGELOG.md` 当前版本条目提取的 Release 说明 |
 | `SHA256SUMS` | 两个 zip 附件的 SHA256 校验清单（不含 `release-notes`，下载附件后可直接用 `sha256sum -c` 校验） |
 
@@ -52,7 +52,7 @@ git push origin vX.Y.Z
 - 附件：上传 `dist/release-vX.Y.Z/` 下的两个 zip 和 `SHA256SUMS`（`release-notes` 不用传，留着填说明）；
 - 勾选 "Set as the latest release"（如果是最新稳定版）。
 
-GitHub 会额外自动生成仓库自身的 `Source code (zip/tar.gz)`。我还是上传自己打的仓库 zip 和 `SHA256SUMS`，方便固定校验值；附上游 `0.1.6` 源码归档，是为了让 GPL 对应源码和二进制在同一个 Release 里直接能拿到，少依赖外部链接。
+GitHub 会额外自动生成仓库自身的 `Source code (zip/tar.gz)`。我还是上传自己打的仓库 zip 和 `SHA256SUMS`，方便固定校验值；附上游 `0.1.7` 源码归档，是为了让 GPL 对应源码和二进制在同一个 Release 里直接能拿到，少依赖外部链接。
 
 ## 发布后
 

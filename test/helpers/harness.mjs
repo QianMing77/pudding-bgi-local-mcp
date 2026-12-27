@@ -79,7 +79,7 @@ export function makeFakeBgiHome(prefix = 'bgi-mcp-test-') {
   fs.mkdirSync(path.join(dir, 'User'), { recursive: true });
   fs.writeFileSync(
     path.join(dir, 'User', 'config.json'),
-    JSON.stringify({ commonConfig: { runForVersion: '0.68.0' } }),
+    JSON.stringify({ commonConfig: { runForVersion: '0.69.0' } }),
     'utf8',
   );
   return dir;

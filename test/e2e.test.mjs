@@ -28,7 +28,7 @@ test('e2e: vendored provider + gateway handshake, tools list and status calls', 
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   const init = await srv.waitForId(1, 30000);
   assert.equal(init.result.protocolVersion, '2024-11-05');
-  assert.match(init.result.backend, /injection-provider/);
+  assert.match(init.result.backend, /injection-provider\(pudding-bgi 0\.1\.7 vendored\)/);
 
   srv.rpc(2, 'tools/list', {});
   const list = await srv.waitForId(2, 30000);
@@ -56,6 +56,9 @@ test('e2e: vendored provider + gateway handshake, tools list and status calls', 
   const data = JSON.parse(childStatus.result.content[0].text);
   assert.ok('childSessionId' in data);
   assert.equal(typeof data.childSessionsEnabled, 'boolean');
+  assert.ok('childSessionStale' in data);
+  assert.ok('childBgiProcessCount' in data);
+  assert.ok('childGameProcessCount' in data);
 
   assert.equal(await srv.close(10000), 0);
 });

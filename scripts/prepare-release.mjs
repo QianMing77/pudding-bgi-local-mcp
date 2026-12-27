@@ -7,11 +7,11 @@ import { ROOT, readPackageInfo } from '../lib/util.mjs';
 
 const UPSTREAM = {
   name: 'pudding-bgi',
-  version: '0.1.6',
-  commit: '80ec2dc55f73d5c22ee7fde42cf9eef575075b79',
-  sourceUrl: 'https://codeload.github.com/Pudding-Player/Pudding-BGI-Bridge/zip/80ec2dc55f73d5c22ee7fde42cf9eef575075b79',
-  sourceSha256: '761ae92b78c7810e006e41e3a25f7bf4661cc8f60d6b053bd363822e0c803f57',
-  sourceSize: 2563954,
+  version: '0.1.7',
+  commit: 'c153c0b52534ba0efcf14c968b26404cd52576ee',
+  sourceUrl: 'https://codeload.github.com/Pudding-Player/Pudding-BGI-Bridge/zip/c153c0b52534ba0efcf14c968b26404cd52576ee',
+  sourceSha256: 'f194046ab529c6c37fdb691542d38c70737b9e30c585a98fed47480137eb100f',
+  sourceSize: 2566227,
 };
 
 function sha256(buffer) {

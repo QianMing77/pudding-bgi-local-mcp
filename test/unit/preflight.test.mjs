@@ -4,6 +4,7 @@ import {
   DEFAULT_MIN_FREE_COMMIT_GB,
   normalizeMinFreeCommitGB,
   isTaskBgiProcess,
+  evaluateChildSessionPresence,
   evaluateIssues,
   evaluateWarnings,
   assertDispatchAllowed,
@@ -35,6 +36,31 @@ test('isTaskBgiProcess matches only task CLI flags, not resident child UI', () =
   assert.equal(isTaskBgiProcess({ cmd: 'BetterGI.exe --instance childSession --startOneDragon "默认配置"' }), true);
   assert.equal(isTaskBgiProcess({ cmd: 'BetterGI.exe --instance childSession --startGroups A B' }), true);
   assert.equal(isTaskBgiProcess({}), false);
+});
+
+test('evaluateChildSessionPresence counts target-session processes and flags only known empty BGI sessions', () => {
+  const unknown = { bgiProcessCount: null, gameProcessCount: null, stale: null };
+  assert.deepEqual(evaluateChildSessionPresence(2, undefined), unknown);
+  assert.deepEqual(evaluateChildSessionPresence(null, baseFacts()), unknown);
+  assert.deepEqual(evaluateChildSessionPresence(2, { bgiProcesses: [] }), unknown);
+  assert.deepEqual(evaluateChildSessionPresence(2, baseFacts()), {
+    bgiProcessCount: 1,
+    gameProcessCount: 0,
+    stale: false,
+  });
+  assert.deepEqual(
+    evaluateChildSessionPresence(2, baseFacts({
+      bgiProcesses: [{ pid: 1, sessionId: 1 }],
+      gameProcesses: [{ pid: 2, sessionId: 2 }],
+    })),
+    { bgiProcessCount: 0, gameProcessCount: 1, stale: true },
+  );
+  assert.deepEqual(
+    evaluateChildSessionPresence(3, baseFacts({
+      bgiProcesses: [null, {}, { pid: 3, sessionId: 3 }],
+    })),
+    { bgiProcessCount: 1, gameProcessCount: 0, stale: false },
+  );
 });
 
 test('evaluateIssues blocks low commit, blocking dialogs, running task instance, minimized game and device removal', () => {

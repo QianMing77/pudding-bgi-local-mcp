@@ -1,6 +1,6 @@
 {
   "name": "pudding-bgi",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "让 AI 使用你的 BGI 内的全部功能",
   "icon": "./.pudding-plugin/icon.png",
   "main": "./dsh.mjs",
@@ -38,7 +38,7 @@
     }
   },
   "repository": {
-    "url": "git+https://github.com/Pudding-Player/Pudding-BGI-Bridge.git",
-    "type": "git"
+    "type": "git",
+    "url": "git+https://github.com/Pudding-Player/Pudding-BGI-Bridge.git"
   }
 }

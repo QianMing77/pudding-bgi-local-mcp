@@ -1,9 +1,9 @@
 {
   "name": "pudding-bgi",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "source": "https://github.com/Pudding-Player/Pudding-BGI-Bridge",
-  "releaseUrl": "https://cnb.cool/pudding-player/Pudding/-/releases/tag/bgi-v0.1.6",
-  "downloadUrl": "https://cnb.cool/pudding-player/Pudding/-/releases/download/bgi-v0.1.6/bgi-0.1.6-win-x64.zip",
+  "releaseUrl": "https://cnb.cool/pudding-player/Pudding/-/releases/tag/bgi-v0.1.7",
+  "downloadUrl": "https://cnb.cool/pudding-player/Pudding/-/releases/download/bgi-v0.1.7/bgi-0.1.7-win-x64.zip",
   "license": "GPL-3.0-only",
   "modified": false,
   "files": {
@@ -12,19 +12,23 @@
       "size": 59414
     },
     "backend/.pudding-plugin/manifest.json": {
-      "sha256": "f619da9b6a6b65014c66ef1f430d136dc90cde9f055550b533ac81b966ab5d2f",
+      "sha256": "660d70cc15bc62677360e736f4f75f28425c7544cd82cd57c88cff4532f590ce",
       "size": 8738
     },
     "backend/LICENSE": {
       "sha256": "cde3a5c4c116f8cde7ba83ee7a4a885bc591164195b6123bfcbcdc3a52f9a88c",
       "size": 34906
     },
+    "backend/README.md": {
+      "sha256": "bedfcc6f651ca435562d0ba64ee9dcd87d995f5b4fbaaaf3a1d9c715fc7a17d1",
+      "size": 1709
+    },
     "backend/bridge/BgiBridge.Bootstrap.dll": {
-      "sha256": "652a3ae9beafd9f26a76b474446ba92385aa41ffd06d5ef2d56f70da14019132",
+      "sha256": "f941eee98efc81a79318319249af49caf9ff2fcd659703a401c4318d9c09ad81",
       "size": 111616
     },
     "backend/bridge/BgiBridge.Injector.exe": {
-      "sha256": "a32a48a987aec8267d6007967bef02c50f92fd49a5279b63056268625198e639",
+      "sha256": "d7cf7a82d2558cce24dc614b822641e072832442bb29af185aed1d6bb9ffd5f9",
       "size": 202752
     },
     "backend/bridge/BgiBridge.Recovery.deps.json": {
@@ -32,11 +36,11 @@
       "size": 821
     },
     "backend/bridge/BgiBridge.Recovery.dll": {
-      "sha256": "4a5cf2b22dc458c59e05e879d1095d7ee58a87328e73c91b3cbfbf5959655b30",
+      "sha256": "58a0934b5f8e6b780503ea6496ea832e9aac476c714f33a2e730d6c46b2d71bd",
       "size": 8704
     },
     "backend/bridge/BgiBridge.Recovery.exe": {
-      "sha256": "683f7ecd85ab85416ef86c3a7cfe838bf99eca5d7c2902b57868834fd5a9a645",
+      "sha256": "82b9bfae67154cce2ee15ede6a33ccaf2074061c43796361aca5c6718932b023",
       "size": 152064
     },
     "backend/bridge/BgiBridge.Recovery.runtimeconfig.json": {
@@ -48,7 +52,7 @@
       "size": 472
     },
     "backend/bridge/BgiBridge.dll": {
-      "sha256": "ebcf487808df2dee6a2524d30959df647b649d9c105120e7d024e50147fedd81",
+      "sha256": "7dbb75314207bff2e34f58ea9fae067ab3683e0bf0902795a5366578ceef5f43",
       "size": 7663104
     },
     "backend/bridge/BgiBridge.runtimeconfig.json": {
@@ -60,20 +64,32 @@
       "size": 1229
     },
     "backend/cordis.patch.yml": {
-      "sha256": "9584cec75f5996dc214ef09290ebcec55e5cfa18c7498e50ad94c6d49242b6e6",
-      "size": 615
+      "sha256": "b5195d49e6f85da0fb15f94dec64929fcf663abf795762e195912eae7dca130b",
+      "size": 601
     },
     "backend/dsh.mjs": {
-      "sha256": "1afbc3fc345097d6bf2bc6083ca6cc03263bb0e8ed284e05fc36e37be07e4a83",
-      "size": 4626
+      "sha256": "9775c922f7709ce97bf1977e3519ba398ad2fb03495793211f891cd023235cc2",
+      "size": 1342
     },
     "backend/package.json": {
-      "sha256": "722ac6e89778655a49800cbca7ff79843b14178fd504d0717865fae62f7e6b35",
+      "sha256": "64adc4004d8d427fb1622b09efb6f7b9990f7807e6f810dc1c4417136dc046b2",
       "size": 965
     },
     "backend/pudding-bgi-provider.exe": {
-      "sha256": "b379c253a7082f4a39804afa607e1bfa8c1775d11691376983e1e9e8dc853e36",
-      "size": 7168000
+      "sha256": "9324de9c366e45c75876bc67ac9025c15add3fb99e96dc943e6146ddc6b18532",
+      "size": 7057920
+    },
+    "backend/resources/dsh-skills/bgi-assistant/SKILL.md": {
+      "sha256": "4d309d44e7fbc55525aac8636ce721449236e77af859355604dbe66f0c00e0d3",
+      "size": 768
+    },
+    "backend/resources/dsh-skills/bgi-javascript/SKILL.md": {
+      "sha256": "75a6e6a8a6e2da8a23d473aec1d3f5f263b2c5a6a74b5d967287c8fd571cb380",
+      "size": 772
+    },
+    "backend/resources/dsh-skills/bgi-operator/SKILL.md": {
+      "sha256": "5da02e99c108d96ee78717e5992af69537a316a257902378be266d93b85b04c1",
+      "size": 1020
     },
     "backend/resources/feature-index.json": {
       "sha256": "264bfec7b6be6044252e6ff782e1dc0a7f5ef4dbdd9e9db8a8e227dbef6e1f8d",
@@ -84,8 +100,8 @@
       "size": 41
     },
     "backend/skills/bgi-assistant/SKILL.md": {
-      "sha256": "0b7167c17625bc4e400093817c22ba105390fdca6cc58677dcb67b2db4300b77",
-      "size": 3255
+      "sha256": "22abee7851b8723954f30d56e1e71cfc5f9b128a634dfbbc27c2c325e2d8ba10",
+      "size": 2942
     },
     "backend/skills/bgi-assistant/references/action-policy.md": {
       "sha256": "58df7a5859602cf1425f9fb33a4e9ea9002c1201714f52301da32f2296ddd747",
@@ -152,8 +168,8 @@
       "size": 1571
     },
     "backend/skills/bgi-operator/SKILL.md": {
-      "sha256": "60825d56079225e744f2d076a98462ec6300dd23a674484fa68948fe1850275e",
-      "size": 2446
+      "sha256": "155f7a0253605182d742a2fb08ff3b450649d8c72453c0bbefd0380e45875d94",
+      "size": 2087
     },
     "backend/skills/bgi-operator/references/capabilities.md": {
       "sha256": "deb04fd275b59d66052fca70a253df155194bd9e19ba095b1e5f1d5db18e9b3b",
@@ -200,8 +216,8 @@
       "size": 1621
     },
     "backend/version.json": {
-      "sha256": "d5fca92f8a96fff47ba8c0cc33ff9d8925ef6d4c874f6f0b198c378592845966",
-      "size": 399
+      "sha256": "cc287fbb5ea2f5e167eda77f9b57bfd3b1539d78b1cbbf97783584751ea54520",
+      "size": 463
     }
   }
 }

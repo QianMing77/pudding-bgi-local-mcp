@@ -2,6 +2,19 @@
 
 变更记录遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式，版本号走语义化版本。
 
+## [0.3.0] - 2026-12-27
+
+### Added
+
+- `child_session.status` 追加 `childSessionStale`、`childBgiProcessCount`、`childGameProcessCount`；`child_session.ensure` 在复用已有子会话（`existed:true`）时追加 `stale`、`bgiProcessCount`、`gameProcessCount`，命中陈旧会话时附 `hint`，适配 BetterGI 0.69.0 只认领自己创建的桌面分身的归属语义。
+- `lib/preflight.mjs` 新增纯函数 `evaluateChildSessionPresence` 及对应单元测试。
+
+### Changed
+
+- `backend/` 同步升级为 pudding-bgi 0.1.7（53 个文件；provider 与 bridge 重建；DSH 会话独占策略移除并改为按需技能；工具集与桥配置结构保持不变），`upstream.lock.json`、`UPSTREAM.md`、`RELEASING.md`、`scripts/prepare-release.mjs` 同步锁定固定提交 `c153c0b` 及源码归档哈希。
+- `server.mjs` 的 `instructions` 改为引用 `backend/version.json` 的 `UPSTREAM_VERSION`；README / CONTRIBUTING / package 描述更新为 BetterGI 0.69.0 与 pudding-bgi 0.1.7，并注明保留 0.68.0 兼容。
+- 测试夹具 `runForVersion` 与版本断言更新到 BetterGI 0.69.0 / pudding-bgi 0.1.7。
+
 ## [0.2.2] - 2026-12-27
 
 ### Added

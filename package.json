@@ -1,9 +1,9 @@
 {
   "name": "pudding-bgi-local-mcp",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "本地 BetterGI MCP 服务器：内置 pudding-bgi 0.1.6 注入桥后端（17 个工具、127.0.0.1:26101 控制端口），并提供 7 个 child_session.* 子会话工具。",
+  "description": "本地 BetterGI MCP 服务器：内置 pudding-bgi 0.1.7 注入桥后端（17 个工具、127.0.0.1:26101 控制端口），并提供 7 个 child_session.* 子会话工具。",
   "main": "server.mjs",
   "bin": {
     "pudding-bgi-mcp": "server.mjs"

@@ -44,7 +44,7 @@ const UPSTREAM_VERSION = (() => {
     return 'unknown';
   }
 })();
-const SERVER_INSTRUCTIONS = '本地 BetterGI MCP：后端为注入桥（pudding-bgi 0.1.6），提供完整 BGI 内部 API/游戏状态读取/脚本组编辑能力；另附 child_session.* 工具负责界面自动化创建子会话与在子会话内派发。安全提示：本工具驱动游戏自动化，可能违反游戏服务协议并导致账号封停或虚拟物品损失；仅在用户明确要求执行游戏操作时调用写类工具，不要因工具失败而擅自重复派发，未经用户明确授权不得删除配置组、脚本资源或更改账号/通知设置。';
+const SERVER_INSTRUCTIONS = `本地 BetterGI MCP：后端为注入桥（pudding-bgi ${UPSTREAM_VERSION}），提供完整 BGI 内部 API/游戏状态读取/脚本组编辑能力；另附 child_session.* 工具负责界面自动化创建子会话与在子会话内派发。安全提示：本工具驱动游戏自动化，可能违反游戏服务协议并导致账号封停或虚拟物品损失；仅在用户明确要求执行游戏操作时调用写类工具，不要因工具失败而擅自重复派发，未经用户明确授权不得删除配置组、脚本资源或更改账号/通知设置。`;
 
 let backend = null;
 function getBackend() {

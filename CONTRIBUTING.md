@@ -7,7 +7,7 @@
 - Windows 10 / 11 x64
 - Node.js 22+
 - Windows PowerShell 5.1（系统自带）
-- BetterGI 0.68（只有真实联调注入或子会话界面自动化时才需要；`npm test` 和 `npm run test:e2e` 用的是临时假目录，不要求本机装 BetterGI）
+- BetterGI 0.69.0（兼容 0.68.0；只有真实联调注入或子会话界面自动化时才需要；`npm test` 和 `npm run test:e2e` 用的是临时假目录，不要求本机装 BetterGI）
 - Git
 
 跑起来零第三方依赖，想加运行时依赖先开 Issue 聊一下；测试统一用 Node 内置的 `node:test`。
@@ -33,7 +33,7 @@ npm run test:e2e
 - `lib/child.mjs`：子会话状态、界面自动化创建、计划任务派发和进程停止。
 - `lib/validate.mjs`：无 I/O 的纯校验函数。
 - `ps/`：`helper.ps1`（状态、计划任务派发、停进程）和 `child-session.ps1`（UIA 自动化）。PowerShell 源码建议保持 ASCII 或 UTF-8 with BOM，避免 Windows PowerShell 5.1 解析问题。
-- `backend/`：上游 pudding-bgi 0.1.6 的发布文件副本，**不要直接修改**；升级流程和源码对应关系见 [UPSTREAM.md](UPSTREAM.md)。
+- `backend/`：上游 pudding-bgi 0.1.7 的发布文件副本，**不要直接修改**；升级流程和源码对应关系见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 编码约定
 

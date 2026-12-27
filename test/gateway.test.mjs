@@ -40,7 +40,7 @@ test('gateway handshake exposes provider + extra tools, single version source, r
   srv.rpc(1, 'initialize', { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 'test', version: '0' } });
   const init = await srv.waitForId(1);
   assert.equal(init.result.protocolVersion, '2024-11-05');
-  assert.match(init.result.backend, /injection-provider\(pudding-bgi 0\.1\.6 vendored\)/);
+  assert.match(init.result.backend, /injection-provider\(pudding-bgi 0\.1\.7 vendored\)/);
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(init.result.serverInfo.version, pkg.version);
   assert.equal(init.result.serverInfo.name, 'pudding-bgi-local');
@@ -122,7 +122,11 @@ test('allowWrite=false blocks write tools and unknown tools but allows read-only
     srv.rpc(6, 'tools/call', { name: 'child_session.status', arguments: {} });
     const child = await srv.waitForId(6, 30000);
     assert.equal(child.result.isError, false);
-    assert.ok('childSessionId' in JSON.parse(child.result.content[0].text));
+    const data = JSON.parse(child.result.content[0].text);
+    assert.ok('childSessionId' in data);
+    assert.ok('childSessionStale' in data);
+    assert.ok('childBgiProcessCount' in data);
+    assert.ok('childGameProcessCount' in data);
   }
 
   assert.equal(await srv.close(), 0);

@@ -4,7 +4,7 @@
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![Node.js: >=22](https://img.shields.io/badge/node-%3E%3D22-green)
 
-本地 BetterGI MCP（Model Context Protocol）服务器：内置 [pudding-bgi 0.1.6](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 注入桥后端（17 个工具），并补充 7 个 `child_session.*` 子会话工具，用于界面自动化创建 BetterGI 桌面分身子会话、环境预检，以及在子会话内派发一条龙、脚本组和关闭进程。
+本地 BetterGI MCP（Model Context Protocol）服务器：内置 [pudding-bgi 0.1.7](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 注入桥后端（17 个工具），并补充 7 个 `child_session.*` 子会话工具，用于界面自动化创建 BetterGI 桌面分身子会话、环境预检，以及在子会话内派发一条龙、脚本组和关闭进程。
 
 > 非官方声明：这是个社区改写项目，和米哈游 / HoYoverse、BetterGI 或 pudding-bgi 官方都没有关系。仓库里没有游戏客户端资源，也不改游戏进程内存；自动化功能怎么用，请遵守游戏用户协议和当地法律法规。
 >
@@ -12,11 +12,11 @@
 
 ## 功能特性
 
-- 透传 pudding-bgi 0.1.6 的 17 个工具，覆盖 `connection.*`、`api.search / describe / read / invoke`、`run_script_groups`、`close_game / close_tool`、`recovery.*` 等。
+- 透传 pudding-bgi 0.1.7 的 17 个工具，覆盖 `connection.*`、`api.search / describe / read / invoke`、`run_script_groups`、`close_game / close_tool`、`recovery.*` 等。
 - `child_session.*` 提供子会话状态查询、环境预检、桌面分身界面自动化创建，以及在子会话内通过临时计划任务启动一条龙 / 脚本组、关闭子会话进程。
 - 跑起来只用 Node.js 标准库和系统自带的 Windows PowerShell 5.1，不用装 npm 依赖。想快一点可以 `npm run build:probe` 编译 `native/ChildProbe`（要 .NET 8 SDK），只读状态和预检会走原生查询；没编译或者调用失败会自动退回 PowerShell。
 - `allowWrite=false` 时只放行只读白名单工具，`disabledMethods` 可按工具名禁用，非只读工具在网关内串行执行。
-- `backend/` 是上游 0.1.6 的发布文件副本，我没改过（和上游源码提交的元数据差异见 [UPSTREAM.md](UPSTREAM.md)）；`npm run verify:upstream` 可以校验全部 49 个文件的哈希。
+- `backend/` 是上游 0.1.7 的发布文件副本，我没改过（和上游源码提交的元数据差异见 [UPSTREAM.md](UPSTREAM.md)）；`npm run verify:upstream` 可以校验全部 53 个文件的哈希。
 
 ## 架构
 
@@ -26,7 +26,7 @@ MCP 客户端（DSH / WorkBuddy / Claude Desktop / Cursor / 任意 stdio 客户�
         ▼
 server.mjs（网关）
   ├─ 原样转发 pudding-bgi-provider.exe 的 17 个工具
-  │    └─ 后端进程 backend/pudding-bgi-provider.exe（pudding-bgi 0.1.6）
+  │    └─ 后端进程 backend/pudding-bgi-provider.exe（pudding-bgi 0.1.7）
   │         ├─ 注入桥 bridge/BgiBridge.Injector.exe + BgiBridge.dll → BetterGI 进程
   │         └─ 在 BetterGI 进程内监听 127.0.0.1:26101（data/pudding/bridge.config.json 可配置首次值）
   │              → BGI 内部 API、游戏状态读取、脚本组编辑等
@@ -41,7 +41,7 @@ server.mjs（网关）
 - Windows 10 / 11 x64
 - Node.js 22 或更高版本
 - Windows PowerShell 5.1（系统自带，路径 `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`）
-- BetterGI（当前适配并测试 BetterGI 0.68；安装目录需包含 `BetterGI.exe`）
+- BetterGI（当前适配并测试 BetterGI 0.69.0，兼容 0.68.0；安装目录需包含 `BetterGI.exe`）
 - 管理员权限（注入连接与界面自动化要求 MCP 宿主进程与 BetterGI 权限一致，推荐均以管理员运行）
 
 ## 安装
@@ -128,7 +128,7 @@ Copy-Item config.example.json config.json
 
 ## 工具清单（24 个）
 
-### 后端透传工具（pudding-bgi 0.1.6，17 个）
+### 后端透传工具（pudding-bgi 0.1.7，17 个）
 
 | 工具 | 权限 | 说明 |
 |---|---|---|
@@ -154,9 +154,9 @@ Copy-Item config.example.json config.json
 
 | 工具 | 权限 | 说明 |
 |---|---|---|
-| `child_session.status` | 只读 | WTS 开关、当前 Child Session ID、子会话内 BetterGI / 原神进程 |
+| `child_session.status` | 只读 | WTS 开关、当前 Child Session ID、子会话内 BetterGI / 原神进程；返回 `childSessionStale`、`childBgiProcessCount`、`childGameProcessCount` |
 | `child_session.preflight` | 只读 | 预检提交内存余量、抢焦点弹窗、运行中的任务实例、游戏最小化与显卡设备移除日志；可选 `sessionId`、`minFreeCommitGB`（默认 6，0 关闭内存检查）；返回 `ok`、`issues`、`warnings`、`facts` |
-| `child_session.ensure` | 写入 | 界面自动化：启动/复用根 BGI → 「BetterGI 桌面分身 → 打开 → 启动」→ 轮询子会话 ID；`timeoutSeconds` 15–600，默认 150 |
+| `child_session.ensure` | 写入 | 界面自动化：启动/复用根 BGI → 「BetterGI 桌面分身 → 打开 → 启动」→ 轮询子会话 ID；`timeoutSeconds` 15–600，默认 150；已有子会话时返回 `existed:true` 并追加 `stale` / 进程计数 / `hint` |
 | `child_session.start_one_dragon` | 写入 | 子会话内通过临时计划任务运行 `BetterGI.exe --instance childSession --startOneDragon "<配置名>"`；可选 `minFreeCommitGB`、`skipPreflight` |
 | `child_session.start_groups` | 写入 | 子会话内通过临时计划任务运行 `BetterGI.exe --instance childSession --startGroups <组名...>`；可选 `minFreeCommitGB`、`skipPreflight` |
 | `child_session.close_game` | 写入 | 仅结束子会话内的原神进程 |
@@ -180,12 +180,12 @@ Copy-Item config.example.json config.json
 ## 已知边界
 
 1. 注入/连接要求 MCP 宿主进程与 BetterGI 权限一致（推荐均为管理员）；权限不足时 `connection.connect` 会返回上游权限错误。
-2. 注入桥只面向当前登录会话的根 BetterGI；子会话不注入，而是通过官方命令行参数 + 临时计划任务派发。
-3. `child_session.ensure` 依赖 UIAutomation 名称匹配（窗口「更好的原神」、卡片「BetterGI 桌面分身」、按钮「启动」）。BetterGI 改版可能改变这些界面名称，导致自动化失败。
+2. 注入桥只面向当前登录会话的根 BetterGI；子会话不注入，而是通过官方命令行参数 + 临时计划任务派发。BetterGI 0.69.0 起只认领自己创建的桌面分身；预存或外部子会话退出时不会自动注销，可用 `child_session.status` 的 `childSessionStale` 或 `child_session.ensure` 的 `stale` 判断，清理需在主桌面手工关闭/注销。
+3. `child_session.ensure` 依赖 UIAutomation 名称匹配（窗口「更好的原神」、卡片「BetterGI 桌面分身」、按钮「启动」）。BetterGI 改版可能改变这些界面名称，导致自动化失败；已有子会话时脚本直接返回 `existed:true`（附 `stale` 判定），不重新走创建流程。
 4. 登录凭据由 BetterGI 自身管理，凭据输入方式见上文「MCP 客户端接入」。
 5. 仅支持 Windows x64；非 Windows 平台启动时会直接报错退出。
 6. 默认端口 `26101` 同一时间只应有一个注入实例使用；多实例同时注入会端口冲突。
-7. 当前仅针对 BetterGI 0.68 / pudding-bgi 0.1.6 测试；上游升级可能新增工具或改变行为，升级流程见 [UPSTREAM.md](UPSTREAM.md)。
+7. 当前适配并测试 BetterGI 0.69.0 / pudding-bgi 0.1.7（保留 BetterGI 0.68.0 兼容）；上游升级可能新增工具或改变行为，升级流程见 [UPSTREAM.md](UPSTREAM.md)。
 
 ## 故障排查
 
@@ -219,7 +219,7 @@ lib/
   util.mjs              # 仓库根路径与 package 读取
 ps/                     # helper.ps1、child-session.ps1、preflight.ps1（Windows PowerShell 5.1）
 native/ChildProbe/      # 可选原生只读查询程序源码（构建产物不入库）
-backend/                # pudding-bgi 0.1.6 发布文件副本（GPL-3.0-only，未修改）
+backend/                # pudding-bgi 0.1.7 发布文件副本（GPL-3.0-only，未修改）
 scripts/
   verify-upstream.mjs   # 校验 backend/ 与 upstream.lock.json 一致
   build-probe.mjs       # 编译 native/ChildProbe 到 native/ChildProbe/publish/
@@ -228,7 +228,7 @@ test/
   unit/                 # 纯函数、配置与本地辅助脚本测试
   gateway.test.mjs      # 网关集成测试（test/fixtures/fake-backend.mjs）
   e2e.test.mjs          # 真实 provider 冒烟（Windows）
-upstream.lock.json      # 上游 49 个文件的大小与 SHA256 清单
+upstream.lock.json      # 上游 53 个文件的大小与 SHA256 清单
 ```
 
 常用命令：
@@ -246,7 +246,7 @@ npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附�
 
 ## 上游版本与升级
 
-`backend/` 是对应 [Pudding-Player/Pudding-BGI-Bridge](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 版本 `0.1.6` 的发布文件副本（GPL-3.0-only，我没动过；和上游源码提交的细微元数据差异见 UPSTREAM.md）。当前版本号、对应源码提交 `80ec2dc…`、来源地址和文件哈希都记在 [UPSTREAM.md](UPSTREAM.md) 与 `upstream.lock.json` 里；`npm run release:prepare` 会在 Release 附件里带上该提交的对应源码包。
+`backend/` 是对应 [Pudding-Player/Pudding-BGI-Bridge](https://github.com/Pudding-Player/Pudding-BGI-Bridge) 版本 `0.1.7` 的发布文件副本（GPL-3.0-only，我没动过；和上游源码提交的细微元数据差异见 UPSTREAM.md）。当前版本号、对应源码提交 `c153c0b…`、来源地址和文件哈希都记在 [UPSTREAM.md](UPSTREAM.md) 与 `upstream.lock.json` 里；`npm run release:prepare` 会在 Release 附件里带上该提交的对应源码包。
 
 升级步骤：
 
@@ -264,5 +264,5 @@ npm run release:prepare   # 提交并打 tag 后生成 GitHub Release 本地附�
 ## 许可证与署名
 
 - 这个仓库以 GPL-3.0-only 发布，全文见 [LICENSE](LICENSE)。
-- `backend/` 包含上游 pudding-bgi 0.1.6 的发布文件（含 `LICENSE`），许可证同样是 GPL-3.0-only；对应源码提交和差异说明见 [UPSTREAM.md](UPSTREAM.md)。
+- `backend/` 包含上游 pudding-bgi 0.1.7 的发布文件（含 `LICENSE`），许可证同样是 GPL-3.0-only；对应源码提交和差异说明见 [UPSTREAM.md](UPSTREAM.md)。
 - 使用前请阅读 [DISCLAIMER.md](DISCLAIMER.md)。
